@@ -1,6 +1,8 @@
 jQuery(function ($) {
+
     const $tooltip = $('<div class="custom-tooltip"></div>').appendTo('body').hide();
     const $body = $('body');
+    // console.log($this);
 
     const clsntcrcnctmdl = () => {
         $('#codentcrmdl').fadeOut(150, function () {
@@ -27,12 +29,13 @@ jQuery(function ($) {
             ntcrnonce: WPDM_PUB_NONCE
         }, function (res) {
             WPDM.unblockUI('#ntcr-rewards');
-            if(res.success) {
+            if (res.success) {
+
                 $('#codentcrmdl').fadeIn(150, function () {
                     $(this).addClass('show');
                 });
-            } else
-            {
+            } else {
+
                 alert(`Error! ${res.message}`);
             }
         });
@@ -53,11 +56,11 @@ jQuery(function ($) {
             }, function (res) {
                 console.log(res);
                 WPDM.unblockUI('#ntcr-rewards');
-                if(res.success) {
+                if (res.success) {
                     $('#connectntcr').removeClass('btn-info').addClass('btn-success').html('<i class="fa fa-check-double"></i> Connected');
                     $('#ntcrstatsnc').hide();
                     $('#ntcrstats').show();
-                    $('#ntcrstats').load(ajaxurl+"?action=ntcr_stats&admin=1&ntcrnonce="+WPDM_PUB_NONCE);
+                    $('#ntcrstats').load(ajaxurl + "?action=ntcr_stats&admin=1&ntcrnonce=" + WPDM_PUB_NONCE);
                     WPDM.notify('You are connected with NTCR Platform', 'success', 'top-center', 5000);
                 }
             }
