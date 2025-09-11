@@ -69,11 +69,17 @@ class CryptoConnect
 
         add_action('admin_menu', array($this, 'crypto_connect_admin_menu'));
         add_shortcode('crypto_connect_dashboard', array($this, 'render_crypto_connect_dashboard'));
+        add_action('plugins_loaded', array($this, 'loadTextdomain'));
 
 
         add_filter('update_plugins_wpdm-crypto-connect', [$this, "updatePlugin"], 10, 4);
 
 
+    }
+
+    function loadTextdomain()
+    {
+        load_plugin_textdomain('wpdm-crypto-connect', WP_PLUGIN_URL . "/wpdm-crypto-connect/languages/", 'wpdm-crypto-connect/languages/');
     }
 
 

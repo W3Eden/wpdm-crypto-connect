@@ -52,7 +52,8 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
 
                 <div class="form-group">
                     <label><?php _e('Moralis API Key', 'wpdm-crypto-connect'); ?></label>
-                    <a href="https://admin.moralis.com/" target="_blank" class="pull-right">Get The Key</a>
+                    <a href="https://admin.moralis.com/" target="_blank"
+                       class="pull-right"><?php _e('Get The Key', 'wpdm-crypto-connect'); ?></a>
                     <input type="text" name="__wpdm_moralis_key" class="form-control"
                            value="<?php echo get_option('__wpdm_moralis_key', ''); ?>"/>
                 </div>
@@ -92,7 +93,7 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
                         </td>
                     </tr>
                     <tr>
-                        <td>New Purchase</td>
+                        <td><?php _e('New Purchase', 'wpdm-crypto-connect'); ?></td>
                         <td><input type="text" name="__wpdm_ntcr_rewards[purchase]"
                                    value="<?php echo (double)cc_valueof($rewards, 'purchase') ?>"
                                    class="form-control"/></td>
@@ -109,7 +110,7 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
                         </td>
                     </tr>
                     <tr>
-                        <td>Order Renewal</td>
+                        <td><?php _e('Order Renewal', 'wpdm-crypto-connect'); ?></td>
                         <td><input type="text" name="__wpdm_ntcr_rewards[renewal]"
                                    value="<?php echo (double)cc_valueof($rewards, 'renewal') ?>"
                                    class="form-control"/></td>

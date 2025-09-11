@@ -69,12 +69,12 @@ $connected = NetCred::isConnected();
         <?php if ($connected) { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-success"
                     style="margin-left: 15px;border-radius: 4px;padding: 8px 12px;margin-top: -3px !important;"><i
-                        class="fa fa-check-double"></i> Connected
+                        class="fa fa-check-double"></i><?php _e('Connected', 'wpdm-crypto-connect') ?>
             </button>
         <?php } else { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-info"
                     style="margin-left: 15px;border-radius: 4px;padding: 8px 12px;margin-top: -3px !important;"><i
-                        class="fa fa-link"></i> Connect
+                        class="fa fa-link"></i><?php _e('Connect', 'wpdm-crypto-connect') ?>
             </button>
         <?php } ?>
         <a href="https://netcred.io/#docs" target="_blank" class="float-right text-primary"><i
@@ -93,7 +93,7 @@ $connected = NetCred::isConnected();
         </div>
 
         <div class="panel panel-default m-0" id="ntcrstatsnc" <?php if ($connected) { ?>style="display:none"<?php } ?>>
-            <div class="panel-body text-secondary text-center">Your account is not connected with NetCred yet!</div>
+            <div class="panel-body text-secondary text-center"><?php _e('Your account is not connected with NetCred yet!', 'wpdm-crypto-connect') ?></div>
         </div>
 
     </div>
@@ -141,16 +141,18 @@ $connected = NetCred::isConnected();
     <div class="modal-box">
         <div class="panel" style=" border-radius: 8px !important;border:0;box-shadow: 0 0 16px rgba(0, 0, 0, 0.4)">
             <div class="panel-body">
-                <h3 class="mb-3">Verification Code</h3>
+                <h3 class="mb-3"><?php _e('Verification Code', 'wpdm-crypto-connect') ?></h3>
                 <div>
                     <input type="text" id="ntcrcnctcode" value="" class="form-control form-control-lg input-lg"
                            style="text-align: center;font-family: monospace;font-weight: bold" placeholder="......"/>
-                    <small class="text-sm">Verification code sent to you email address</small>
+                    <small class="text-sm"><?php _e('Verification code sent to you email address', 'wpdm-crypto-connect') ?></small>
                 </div>
             </div>
             <div class="panel-footer text-center">
-                <button type="button" class="btn btn-secondary cldmdlntcr">Close</button>
-                <button type="button" id="vrfycnctntcr" class="btn btn-primary">Connect Now</button>
+                <button type="button"
+                        class="btn btn-secondary cldmdlntcr"><?php _e('Close', 'wpdm-crypto-connect') ?></button>
+                <button type="button" id="vrfycnctntcr"
+                        class="btn btn-primary"><?php _e('Connect Now', 'wpdm-crypto-connect') ?></button>
             </div>
         </div>
     </div>

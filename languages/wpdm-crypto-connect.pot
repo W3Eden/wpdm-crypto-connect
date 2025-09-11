@@ -1,0 +1,256 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: WPDM - Crypto Connect\n"
+"POT-Creation-Date: 2025-09-11 16:49+0600\n"
+"PO-Revision-Date: 2025-09-11 16:49+0600\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.7\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: wpdm-crypto-connect.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: node_modules\n"
+
+#: include/CC_Utils.php:740
+msgid "Referer verification failed"
+msgstr ""
+
+#: include/CC_Utils.php:748
+msgid "Security token is expired! Refresh the page and try again."
+msgstr ""
+
+#: include/CC_Utils.php:760
+msgid "You are not allowed to execute this action!"
+msgstr ""
+
+#: include/cc-functions.php:698
+msgid "Previous"
+msgstr ""
+
+#: include/cc-functions.php:699
+msgid "Next"
+msgstr ""
+
+#: views/admin-connect.php:72 views/rewards.php:62
+msgid "Connected"
+msgstr ""
+
+#: views/admin-connect.php:77 views/rewards.php:67
+msgid "Connect"
+msgstr ""
+
+#: views/admin-connect.php:86 views/rewards.php:76
+msgid "NetCred (NTCR) Status"
+msgstr ""
+
+#: views/admin-connect.php:96 views/rewards.php:84
+msgid "Your account is not connected with NetCred yet!"
+msgstr ""
+
+#: views/admin-connect.php:144 views/rewards.php:134
+msgid "Verification Code"
+msgstr ""
+
+#: views/admin-connect.php:148 views/rewards.php:138
+msgid "Verification code sent to you email address"
+msgstr ""
+
+#: views/admin-connect.php:153 views/rewards.php:143
+msgid "Close"
+msgstr ""
+
+#: views/admin-connect.php:155 views/rewards.php:145
+msgid "Connect Now"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:9
+msgid "Your Account Balance"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:25 views/ntcr-stats.php:24
+msgid "Max Supply"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:35 views/ntcr-stats.php:34
+msgid "Reward Allocation"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:46 views/ntcr-stats.php:45
+msgid "Reward Distributed"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:56 views/ntcr-stats.php:55
+msgid "Holders"
+msgstr ""
+
+#: views/admin-ntcr-stats.php:78 views/ntcr-stats.php:76
+msgid "Current Rate"
+msgstr ""
+
+#: views/crypto-dashboard.php:21
+msgid "Connect with Wallet"
+msgstr ""
+
+#: views/crypto-dashboard.php:36
+msgid "Purchases"
+msgstr ""
+
+#: views/crypto-dashboard.php:42 views/settings.php:145
+msgid "Product"
+msgstr ""
+
+#: views/crypto-dashboard.php:43 views/settings.php:146
+msgid "Amount"
+msgstr ""
+
+#: views/crypto-dashboard.php:44 views/settings.php:148
+msgid "Sender Wallet"
+msgstr ""
+
+#: views/crypto-dashboard.php:45 views/settings.php:149
+msgid "Transaction ID"
+msgstr ""
+
+#: views/crypto-dashboard.php:46 views/settings.php:150
+msgid "Date"
+msgstr ""
+
+#: views/crypto-dashboard.php:47
+msgid "Expiry Date"
+msgstr ""
+
+#: views/crypto-dashboard.php:48
+msgid "Action"
+msgstr ""
+
+#: views/crypto-dashboard.php:70
+msgid "Download"
+msgstr ""
+
+#: views/crypto-dashboard.php:77
+msgid "You did not purchase any with crypto yet."
+msgstr ""
+
+#: views/crypto-settings.php:9 views/settings.php:25
+#: wpdm-crypto-connect.php:227
+msgid "Crypto Connect"
+msgstr ""
+
+#: views/crypto-settings.php:16
+msgid "Pay with Solana For Download"
+msgstr ""
+
+#: views/crypto-settings.php:25
+msgid "Payment Button Label"
+msgstr ""
+
+#: views/crypto-settings.php:26
+msgid "Complete Payment"
+msgstr ""
+
+#: views/crypto-settings.php:31
+msgid "Payment Button Style"
+msgstr ""
+
+#: views/ntcr-stats.php:8
+msgid "Your Reward Balance"
+msgstr ""
+
+#: views/ntcr-stats.php:66
+msgid "Liquidity"
+msgstr ""
+
+#: views/rewards.php:71
+msgid "NTCR Whitepaper"
+msgstr ""
+
+#: views/rewards.php:73
+msgid "Roadmap"
+msgstr ""
+
+#: views/rewards.php:75
+msgid " NTCR Home"
+msgstr ""
+
+#: views/settings.php:31
+msgid "Network"
+msgstr ""
+
+#: views/settings.php:41
+msgid "Solana Wallet Address"
+msgstr ""
+
+#: views/settings.php:49
+msgid "Show wallet connect on user dashboard"
+msgstr ""
+
+#: views/settings.php:54
+msgid "Moralis API Key"
+msgstr ""
+
+#: views/settings.php:56
+msgid "Get The Key"
+msgstr ""
+
+#: views/settings.php:65
+msgid "NTCR Rewards"
+msgstr ""
+
+#: views/settings.php:72
+msgid "User Action"
+msgstr ""
+
+#: views/settings.php:73
+msgid "Reward"
+msgstr ""
+
+#: views/settings.php:74
+msgid "Ratio"
+msgstr ""
+
+#: views/settings.php:79
+msgid "Signup"
+msgstr ""
+
+#: views/settings.php:96
+msgid "New Purchase"
+msgstr ""
+
+#: views/settings.php:113
+msgid "Order Renewal"
+msgstr ""
+
+#: views/settings.php:139
+msgid "Received Payments"
+msgstr ""
+
+#: views/settings.php:147
+msgid "Sender"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "WPDM - Crypto Connect"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+#. Author URI of the plugin/theme
+msgid "https://www.wpdownloadmanager.com/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Connect with crypto wallet"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "WordPress Download Manager"
+msgstr ""
