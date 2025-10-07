@@ -6,11 +6,18 @@ use WPDM\__\TempStorage;
 class NetCred
 {
 
+<<<<<<< HEAD
     const MINT_ADDRESS = '5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2';
     const MORALIS_API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IjdlZTZkMzJmLTVmNTctNDk5OS05ZDlkLTVjYmU3MTQzMzM2YyIsIm9yZ0lkIjoiNDU4NDIzIiwidXNlcklkIjoiNDcxNjM4IiwidHlwZUlkIjoiZmZiMmQzODgtMWVlOC00MGUxLWEwMjMtNTQ1NGMwZDdjODgyIiwidHlwZSI6IlBST0pFQ1QiLCJpYXQiOjE3NTIwODE4MDAsImV4cCI6NDkwNzg0MTgwMH0.jEGXme7-Dy70yI3fWUao30AeZx4byWN8Q5hkeqRPZOg';
     const MAX_SUPPLY = 10e9;
     const REWARD_ALLOCATION = 2e9;
     const CIRCULATION = 5e9;
+=======
+	const MINT_ADDRESS = '5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2';
+	const MAX_SUPPLY = 10e9;
+	const REWARD_ALLOCATION = 2e9;
+	const CIRCULATION = 5e9;
+>>>>>>> parent of a65ac08 (up)
 
     const LIQUIDITY_X = 10;
 
@@ -19,6 +26,7 @@ class NetCred
 
     }
 
+<<<<<<< HEAD
     function moralisKey()
     {
         return get_option('__wpdm_moralis_key', '');
@@ -116,6 +124,61 @@ class NetCred
         $ntcrAwarded += $amount;
         update_user_meta($user, '__ntcr_awarded', $ntcrAwarded);
     }
+=======
+	function getLiquidity() {
+		global $wpdb;
+		$liquidity = $wpdb->get_var("SELECT SUM(liquidity_amount) FROM " . $wpdb->prefix . "ntcr_liquidity_collection");
+		return $liquidity;
+	}
+
+	function getRate() {
+		return  number_format($this->getLiquidity() / self::CIRCULATION, 9);
+	}
+
+	function calculateReward($orderAmount, $percentage = 0.5) {
+		$rewardAmount = (double)$orderAmount * (double)$percentage / 100;
+		$tokenPrice = $this->getRate();
+		$tokenAmount = (int)($rewardAmount / $tokenPrice);
+		return $tokenAmount;
+	}
+
+	function rewardForOrder($orderId) {
+		$order = new \WPDMPP\Libs\Order($orderId);
+		if(!$order || !$order->uid) return;
+		global $wpdb;
+		$rewarded =	$wpdb->get_var("SELECT id FROM " . $wpdb->prefix . "ntcr_liquidity_collection WHERE order_id = '$orderId'");
+		if($rewarded) return;
+		$tokenAmount = $this->calculateReward($order->total);
+		$this->award($order->uid, $tokenAmount, $order->order_id, $order->total);
+	}
+
+	function award($user, $amount, $orderId = '', $orderAmount = 0) {
+		$admin_auth_token = get_option('__ntcr_admin_auth_token');
+		if(!$admin_auth_token) return;
+		global $wpdb;
+		$tokenPrice = $this->getRate();
+		$liquidityAmount = number_format($amount * $tokenPrice * self::LIQUIDITY_X, 9);
+		$wpdb->insert(
+			$wpdb->prefix . 'ntcr_liquidity_collection',
+			array(
+				'order_id' => $orderId,
+				'order_amount' => $orderAmount,
+				'token_amount' => $amount,
+				'liquidity_amount' => $liquidityAmount,
+				'token_price' => $tokenPrice,
+				'user_id' => $user,
+				'date' => time()
+			)
+		);
+		/*if(!$wpdb->insert_id) {
+			wpdmdd($wpdb->last_error, $wpdb->last_query);
+		}*/
+		$this->request("token/transaction", ['amount' => $amount, 'receiver' => get_user($user)->user_email, 'type' => 'reward', 'description' => 'Reward for order #'.$orderId, 'order_id' => $orderId], $admin_auth_token);
+		$ntcrAwarded = (double)get_user_meta($user, '__ntcr_awarded', true);
+		$ntcrAwarded += $amount;
+		update_user_meta($user, '__ntcr_awarded', $ntcrAwarded);
+	}
+>>>>>>> parent of a65ac08 (up)
 
     function getBalance($user)
     {
@@ -132,6 +195,7 @@ class NetCred
         return $wpdb->get_var("SELECT SUM(token_amount) FROM " . $wpdb->prefix . "ntcr_liquidity_collection");
     }
 
+<<<<<<< HEAD
     function recalculate()
     {
         global $wpdb;
@@ -167,6 +231,31 @@ class NetCred
                 "X-API-Key: " . $this->moralisKey()
             ),
         ));
+=======
+	function recalculate() {
+		$stats = $this->getStats(true);
+		return $stats;
+	}
+
+	function tokenHolders() {
+		$holders = (int) TempStorage::get('ntcr_token_holders');
+		if(is_array($holders) && isset($holders['totalHolders'])) return $holders['totalHolders'];
+		$curl = curl_init();
+		$key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IjliZDFmOGU1LWQzMTYtNGE4Ni1iOGRkLTJkZmY0MDhkM2MyOCIsIm9yZ0lkIjoiNDQzMjY1IiwidXNlcklkIjoiNDU2MDYzIiwidHlwZUlkIjoiMTFhNmRmNTktMDIyMi00ZTc3LWFlM2QtMGRiM2ZjNDkwNzBhIiwidHlwZSI6IlBST0pFQ1QiLCJpYXQiOjE3NDUzMzU0MTMsImV4cCI6NDkwMTA5NTQxM30.YAmp6fIWiY9OO-Pcs7i4Nk3GQp_5UdrnS2b6GoIB3dY";
+		curl_setopt_array($curl, array(
+			CURLOPT_URL => "https://solana-gateway.moralis.io/token/mainnet/holders/".self::MINT_ADDRESS,
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_ENCODING => '',
+			CURLOPT_MAXREDIRS => 10,
+			CURLOPT_TIMEOUT => 0,
+			CURLOPT_FOLLOWLOCATION => true,
+			CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+			CURLOPT_CUSTOMREQUEST => 'GET',
+			CURLOPT_HTTPHEADER => array(
+				"X-API-Key: {$key}"
+			),
+		));
+>>>>>>> parent of a65ac08 (up)
 
         $response = curl_exec($curl);
 
@@ -205,6 +294,7 @@ class NetCred
         return $response;
     }
 
+<<<<<<< HEAD
     function connectPlatform()
     {
 //		$time = Session::get('ntcr_conn_requested');
@@ -220,9 +310,18 @@ class NetCred
 
         $params = ['email' => $user->user_email];
         if ($code) $params['code'] = (int)$code;
+=======
+	function connectPlatform() {
+		$user = wp_get_current_user();
+		$code = wpdm_query_var('code');
+
+		$params = ['email' => $user->user_email];
+		if($code) $params['code'] = (int)$code;
+>>>>>>> parent of a65ac08 (up)
 
         $response = $this->request('auth/connect', $params);
 
+<<<<<<< HEAD
         if ($response->user) {
             update_user_meta($user->ID, '__ntcr_connected', json_encode($response));
             if (is_admin() && current_user_can('manage_options'))
@@ -232,6 +331,17 @@ class NetCred
         }
 //        Session::set('ntcr_conn_requested', time());
         $_SESSION['ntcr_conn_requested'] = time();
+=======
+		if($response->user) {
+			update_user_meta( $user->ID, '__ntcr_connected', json_encode( $response ) );
+			if(is_admin() && current_user_can('manage_options'))
+				update_option('__ntcr_admin_auth_token', $response->user->app_token);
+			//$stats = $this->getStats();
+			//wp_send_json( ['connection' => $response, 'stats' => $stats] );
+		}
+		wp_send_json( $response );
+	}
+>>>>>>> parent of a65ac08 (up)
 
 
         wp_send_json($response);

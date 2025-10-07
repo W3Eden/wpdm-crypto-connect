@@ -59,20 +59,19 @@ $connected = NetCred::isConnected();
         <?php if ($connected) { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-success"
                     style="margin-left: 15px;border-radius: 4px;padding: 4px 12px;"><i class="fa fa-check-double"></i>
-                <?php _e('Connected', 'wpdm-crypto-connect'); ?>
+                Connected
             </button>
         <?php } else { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-info"
-                    style="margin-left: 15px;border-radius: 4px;padding: 4px 12px;"><i
-                        class="fa fa-link"></i> <?php _e('Connect', 'wpdm-crypto-connect'); ?>
+                    style="margin-left: 15px;border-radius: 4px;padding: 4px 12px;"><i class="fa fa-link"></i> Connect
             </button>
         <?php } ?>
         <a href="https://netcred.io/#docs" target="_blank" class="float-right text-primary"><i
-                    class="fa-regular fa-file-lines"></i> <?php _e('NTCR Whitepaper', 'wpdm-crypto-connect'); ?></a>
+                    class="fa-regular fa-file-lines"></i> NTCR Whitepaper</a>
         <a href="https://netcred.io/#roadmap" target="_blank" class="float-right text-success"
-           style="margin-right: 15px"><i class="fa fa-road"></i> <?php _e('Roadmap', 'wpdm-crypto-connect'); ?></a>
+           style="margin-right: 15px"><i class="fa fa-road"></i> Roadmap</a>
         <a href="https://netcred.io" target="_blank" class="float-right text-info" style="margin-right: 15px"><i
-                    class="fa fa-home"></i><?php _e(' NTCR Home', 'wpdm-crypto-connect'); ?></a>
+                    class="fa fa-home"></i> NTCR Home</a>
         <?php _e('NetCred (NTCR) Status', 'wpdm-crypto-connect'); ?>
     </div>
     <div class="card-body">
@@ -81,7 +80,7 @@ $connected = NetCred::isConnected();
         </div>
 
         <div class="card m-0" id="ntcrstatsnc" <?php if ($connected) { ?>style="display:none"<?php } ?>>
-            <div class="card-body text-secondary text-center"><?php _e('Your account is not connected with NetCred yet!', 'wpdm-crypto-connect'); ?></div>
+            <div class="card-body text-secondary text-center">Your account is not connected with NetCred yet!</div>
         </div>
 
     </div>
@@ -131,18 +130,16 @@ $connected = NetCred::isConnected();
     <div class="modal-box">
         <div class="card" style=" border-radius: 8px !important;border:0;box-shadow: 0 0 16px rgba(0, 0, 0, 0.4)">
             <div class="card-body">
-                <h3 class="mb-3"><?php _e('Verification Code', 'wpdm-crypto-connect'); ?></h3>
+                <h3 class="mb-3">Verification Code</h3>
                 <div>
                     <input type="text" id="ntcrcnctcode" value="" class="form-control form-control-lg input-lg"
                            style="text-align: center;font-family: monospace;font-weight: bold" placeholder="......"/>
-                    <small class="text-sm"><?php _e('Verification code sent to you email address', 'wpdm-crypto-connect'); ?></small>
+                    <small class="text-sm">Verification code sent to you email address</small>
                 </div>
             </div>
             <div class="card-footer text-center">
-                <button type="button"
-                        class="btn btn-secondary cldmdlntcr"><?php _e('Close', 'wpdm-crypto-connect'); ?></button>
-                <button type="button" id="vrfycnctntcr"
-                        class="btn btn-primary"><?php _e('Connect Now', 'wpdm-crypto-connect'); ?></button>
+                <button type="button" class="btn btn-secondary cldmdlntcr">Close</button>
+                <button type="button" id="vrfycnctntcr" class="btn btn-primary">Connect Now</button>
             </div>
         </div>
     </div>

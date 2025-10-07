@@ -13,10 +13,13 @@ function format_id(string $address, int $start = 4, int $end = 4): string
     return $startStr . '...' . $endStr;
 }
 
+<<<<<<< HEAD
 $rewards = get_option('__wpdm_ntcr_rewards');
 $rewards_type = get_option('__wpdm_ntcr_rewards_type');
 
 
+=======
+>>>>>>> parent of a65ac08 (up)
 ?>
 <div class="wrap w3eden wpdms-body-centered">
     <div class="main-content pm-content" style="padding: 30px 30px 30px 10px">
@@ -52,8 +55,7 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
 
                 <div class="form-group">
                     <label><?php _e('Moralis API Key', 'wpdm-crypto-connect'); ?></label>
-                    <a href="https://admin.moralis.com/" target="_blank"
-                       class="pull-right"><?php _e('Get The Key', 'wpdm-crypto-connect'); ?></a>
+                    <a href="https://admin.moralis.com/" target="_blank" class="pull-right">Get The Key</a>
                     <input type="text" name="__wpdm_moralis_key" class="form-control"
                            value="<?php echo get_option('__wpdm_moralis_key', ''); ?>"/>
                 </div>
@@ -93,7 +95,7 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
                         </td>
                     </tr>
                     <tr>
-                        <td><?php _e('New Purchase', 'wpdm-crypto-connect'); ?></td>
+                        <td>New Purchase</td>
                         <td><input type="text" name="__wpdm_ntcr_rewards[purchase]"
                                    value="<?php echo (double)cc_valueof($rewards, 'purchase') ?>"
                                    class="form-control"/></td>
@@ -110,7 +112,7 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
                         </td>
                     </tr>
                     <tr>
-                        <td><?php _e('Order Renewal', 'wpdm-crypto-connect'); ?></td>
+                        <td>Order Renewal</td>
                         <td><input type="text" name="__wpdm_ntcr_rewards[renewal]"
                                    value="<?php echo (double)cc_valueof($rewards, 'renewal') ?>"
                                    class="form-control"/></td>
@@ -169,5 +171,41 @@ $rewards_type = get_option('__wpdm_ntcr_rewards_type');
                 </table>
             </div>
         </div>
+<<<<<<< HEAD
+=======
+
+    </div>
+</div>
+<?php include wpdm_admin_tpl_path("admin-connect.php", __DIR__); ?>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <?php _e('Received Payments', 'wpdm-crypto-connect'); ?>
+    </div>
+    <div class="panel-body-np">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th><?php _e('Product', 'wpdm-crypto-connect'); ?></th>
+                <th><?php _e('Amount', 'wpdm-crypto-connect'); ?></th>
+                <th><?php _e('Sender', 'wpdm-crypto-connect'); ?></th>
+                <th><?php _e('Sender Wallet', 'wpdm-crypto-connect'); ?></th>
+                <th><?php _e('Transaction ID', 'wpdm-crypto-connect'); ?></th>
+                <th><?php _e('Date', 'wpdm-crypto-connect'); ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach($payments as $payment){ ?>
+            <tr>
+                <td><?php echo $payment->product_id; ?></td>
+                <td><?php echo $payment->amount; ?> <?php echo $payment->crypto; ?></td>
+                <td><?php echo get_user($payment->user_id)->display_name; ?></td>
+                <td><a target="_blank" href="https://solscan.io/account/<?php echo $payment->payment_from; ?>?cluster=<?php echo $network ?>"><?php echo format_id($payment->payment_from); ?></a></td>
+                <td><a target="_blank" href="https://solscan.io/tx/<?php echo $payment->transaction_id; ?>?cluster=<?php echo $network ?>"><?php echo format_id($payment->transaction_id); ?></a></td>
+                <td><?php echo $payment->created_at ? wp_date(get_option('date_format')." ".get_option('time_format'), $payment->created_at) : '-'; ?></td>
+            </tr>
+            <?php } ?>
+            </tbody>
+        </table>
+>>>>>>> parent of a65ac08 (up)
     </div>
 </div>

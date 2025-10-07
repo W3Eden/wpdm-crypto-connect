@@ -7,9 +7,6 @@ $liquidity = (new NetCred())->getLiquidity();
 $connected = NetCred::isConnected();
 
 ?>
-<script>
-    const WPDM_PUB_NONCE = '<?php echo wp_create_nonce(WPDM_PUB_NONCE) ?>';
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
@@ -69,12 +66,12 @@ $connected = NetCred::isConnected();
         <?php if ($connected) { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-success"
                     style="margin-left: 15px;border-radius: 4px;padding: 8px 12px;margin-top: -3px !important;"><i
-                        class="fa fa-check-double"></i><?php _e('Connected', 'wpdm-crypto-connect') ?>
+                        class="fa fa-check-double"></i> Connected
             </button>
         <?php } else { ?>
             <button type="button" id="connectntcr" class="float-right btn btn-xs btn-info"
                     style="margin-left: 15px;border-radius: 4px;padding: 8px 12px;margin-top: -3px !important;"><i
-                        class="fa fa-link"></i><?php _e('Connect', 'wpdm-crypto-connect') ?>
+                        class="fa fa-link"></i> Connect
             </button>
         <?php } ?>
         <a href="https://netcred.io/#docs" target="_blank" class="float-right text-primary"><i
@@ -93,7 +90,7 @@ $connected = NetCred::isConnected();
         </div>
 
         <div class="panel panel-default m-0" id="ntcrstatsnc" <?php if ($connected) { ?>style="display:none"<?php } ?>>
-            <div class="panel-body text-secondary text-center"><?php _e('Your account is not connected with NetCred yet!', 'wpdm-crypto-connect') ?></div>
+            <div class="panel-body text-secondary text-center">Your account is not connected with NetCred yet!</div>
         </div>
 
     </div>
@@ -141,19 +138,98 @@ $connected = NetCred::isConnected();
     <div class="modal-box">
         <div class="panel" style=" border-radius: 8px !important;border:0;box-shadow: 0 0 16px rgba(0, 0, 0, 0.4)">
             <div class="panel-body">
-                <h3 class="mb-3"><?php _e('Verification Code', 'wpdm-crypto-connect') ?></h3>
+                <h3 class="mb-3">Verification Code</h3>
                 <div>
                     <input type="text" id="ntcrcnctcode" value="" class="form-control form-control-lg input-lg"
                            style="text-align: center;font-family: monospace;font-weight: bold" placeholder="......"/>
-                    <small class="text-sm"><?php _e('Verification code sent to you email address', 'wpdm-crypto-connect') ?></small>
+                    <small class="text-sm">Verification code sent to you email address</small>
                 </div>
             </div>
             <div class="panel-footer text-center">
-                <button type="button"
-                        class="btn btn-secondary cldmdlntcr"><?php _e('Close', 'wpdm-crypto-connect') ?></button>
-                <button type="button" id="vrfycnctntcr"
-                        class="btn btn-primary"><?php _e('Connect Now', 'wpdm-crypto-connect') ?></button>
+                <button type="button" class="btn btn-secondary cldmdlntcr">Close</button>
+                <button type="button" id="vrfycnctntcr" class="btn btn-primary">Connect Now</button>
             </div>
         </div>
     </div>
 </div>
+
+
+<script>
+    jQuery(function ($) {
+        const $tooltip = $('<div class="custom-tooltip"></div>').appendTo('body').hide();
+        const $body = $('body');
+
+        const clsntcrcnctmdl = () => {
+            $('#codentcrmdl').fadeOut(150, function () {
+                $(this).removeClass('show');
+            });
+        }
+
+        $('.ttip').on('mouseenter', function () {
+            $tooltip.text($(this).data('tooltip')).fadeIn(150);
+        }).on('mousemove', function (e) {
+            $tooltip.css({
+                top: e.pageY + 30,
+                left: e.pageX - 20
+            });
+        }).on('mouseleave', function () {
+            $tooltip.fadeOut(150);
+        });
+
+        $body.on('click', '#connectntcr', function (e) {
+            e.preventDefault();
+            WPDM.blockUI('#ntcr-rewards');
+            $.get(ajaxurl, {
+                action: 'ntcr_connect',
+                ntcrnonce: '<?php echo wp_create_nonce(WPDM_PUB_NONCE) ?>'
+            }, function (res) {
+                WPDM.unblockUI('#ntcr-rewards');
+                if(res.success) {
+                    $('#codentcrmdl').fadeIn(150, function () {
+                        $(this).addClass('show');
+                    });
+                }
+            });
+        });
+
+        $body.on('click', '.cldmdlntcr', function () {
+            clsntcrcnctmdl();
+        });
+
+        $body.on('click', '#vrfycnctntcr', function () {
+            clsntcrcnctmdl();
+            WPDM.blockUI('#ntcr-rewards');
+            $.get(ajaxurl, {
+                action: 'ntcr_connect',
+                admin: 1,
+                code: $('#ntcrcnctcode').val(),
+                ntcrnonce: '<?php echo wp_create_nonce(WPDM_PUB_NONCE) ?>'
+            }, function (res) {
+                console.log(res);
+                WPDM.unblockUI('#ntcr-rewards');
+                if(res.success) {
+                    $('#connectntcr').removeClass('btn-info').addClass('btn-success').html('<i class="fa fa-check-double"></i> Connected');
+                    $('#ntcrstatsnc').hide();
+                    $('#ntcrstats').show();
+                    $('#ntcrstats').load(ajaxurl+"?action=ntcr_stats&admin=1&ntcrnonce=<?php echo wp_create_nonce(WPDM_PUB_NONCE) ?>");
+                    WPDM.notify('You are connected with NTCR Platform', 'success', 'top-center', 5000);
+                }
+            }
+            )
+        });
+
+        $body.on('click', '#recalntcr', function (e) {
+            e.preventDefault();
+            WPDM.blockUI('#ntcrstats');
+            $.get(ajaxurl, {
+                action: 'ntcr_recalculate',
+                admin: 1,
+                ntcrnonce: '<?php echo wp_create_nonce(WPDM_PUB_NONCE) ?>'
+            }, function (res) {
+                $('#ntcrstats').html(res);
+                WPDM.unblockUI('#ntcrstats');
+            });
+        })
+
+    });
+</script>
